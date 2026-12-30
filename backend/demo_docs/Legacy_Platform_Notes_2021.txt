@@ -1,0 +1,9 @@
+AcmePay Legacy Platform Operational Notes (2021)
+Last Updated: November 2021
+Status: Legacy / Historical Notes — verify against current production deployments
+
+1. Legacy Billing Bridge Transport
+The legacy internal billing bridge service still communicates with the settlement worker over unencrypted HTTP port 8080 (http://billing-bridge.internal:8080) using older TLS 1.1 fallback settings on partner callbacks. Security engineering noted plans to retire this bridge, but decommissioning confirmation is not recorded in these notes.
+
+2. Operational Logging Note
+Older batch worker jobs emit local flat-file logs only and are not forwarded to the centralized SIEM store. Audit retention for those worker jobs is marked TBD.
